@@ -49,8 +49,12 @@ def opening_range(bars, day, cfg):
     return max(b.h for b in rng), min(b.l for b in rng)
 
 
-def find_signal(bars, day, now, cfg):
-    """Return dict with the breakout, or None. `now` is aware New York time."""
+def find_signal(bars, day, now, cfg, side="long"):
+    """Return dict with the breakout, or None. `now` is aware New York time.
+
+    side="long": first bar closing above the range high (the traded rule).
+    side="short": first bar closing below the range low (logged in theory only, never traded).
+    """
     orng = opening_range(bars, day, cfg)
     if not orng:
         return None
@@ -60,7 +64,10 @@ def find_signal(bars, day, now, cfg):
     done = [b for b in bars if b.start >= or_end and b.start + bm <= now]
     if not done:
         return None
-    first = next((b for b in done if b.c > hi), None)
+    if side == "short":
+        first = next((b for b in done if b.c < lo), None)
+    else:
+        first = next((b for b in done if b.c > hi), None)
     if first is None or first is not done[-1]:
         return None  # no breakout yet, or it happened earlier and is stale
     mid = (hi + lo) / 2
@@ -72,8 +79,31 @@ def find_signal(bars, day, now, cfg):
     return {
         "or_high": hi, "or_low": lo, "or_mid": mid,
         "bar_start": first.start.isoformat(), "close": first.c,
-        "strength_pct": (first.c - hi) / hi * 100, "range_pct": width_pct,
+        "strength_pct": ((lo - first.c) / lo if side == "short" else (first.c - hi) / hi) * 100,
+        "range_pct": width_pct, "volume": first.v, "side": side,
     }
+
+
+def levels(entry, or_mid, side, target_r):
+    """Stop (range midpoint) and target at target_r x risk, for either side. None if no risk."""
+    stop = round(or_mid, 2)
+    risk = (entry - stop) if side == "long" else (stop - entry)
+    if risk <= 0.01:
+        return None
+    target = entry + target_r * risk if side == "long" else entry - target_r * risk
+    return stop, round(target, 2)
+
+
+def market_ok(spy_bars, day, now, cfg):
+    """True if SPY's last completed bar closes above SPY's own opening-range high; None if unknown."""
+    orng = opening_range(spy_bars, day, cfg)
+    if not orng:
+        return None
+    bm = timedelta(minutes=cfg["bar_minutes"])
+    done = [b for b in spy_bars if b.start + bm <= now and b.start.date() == day]
+    if not done:
+        return None
+    return done[-1].c > orng[0]
 
 
 def plan_trade(sig, equity, buying_power, cfg):

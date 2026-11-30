@@ -36,6 +36,27 @@ def first_hit(bars_after, stop, target):
     return "flat", (bars_after[-1].c if bars_after else None)
 
 
+def first_hit_side(bars_after, stop, target, side="long"):
+    """Like first_hit, for a long or a short. Same-bar touch of both counts as stop."""
+    if side == "long":
+        return first_hit(bars_after, stop, target)
+    for b in bars_after:
+        if b.h >= stop:
+            return "stop", stop
+        if b.l <= target:
+            return "target", target
+    return "flat", (bars_after[-1].c if bars_after else None)
+
+
+def relative_volume(past_bars, today, bar_start, volume, bar_min, sessions=59):
+    """Volume of the breakout bar / average volume of the same 5-minute slot in past sessions."""
+    slot = _slot(bar_start, bar_min)
+    days = [bs for d, bs in group_sessions(past_bars).items() if d < today][-sessions:]
+    vols = [b.v for bs in days for b in bs if _slot(b.start, bar_min) == slot]
+    avg = sum(vols) / len(vols) if vols else 0
+    return round(volume / avg, 2) if avg else None
+
+
 def simulate(history, entry_time, entry, stop, target, flat_time, cfg, n=10000, seed=None):
     bm = cfg["bar_minutes"]
     pool = defaultdict(list)
