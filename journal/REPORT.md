@@ -1,23 +1,26 @@
 # Report del bot ORB (conto demo Alpaca)
 
-_Aggiornato: 2026-11-30 20:50 UTC_
+_Aggiornato: 2026-12-01 20:50 UTC_
 
 ## Conto
 
-- Giorni di borsa registrati: **21** (dal 2026-10-30 al 2026-11-30)
-- Capitale: 100,000.00 $ → **100,327.65 $** (**+0.33%**)
-- S&P 500 (SPY) nello stesso periodo, dal primo all'ultimo giorno registrato: -2.82%
+- Giorni di borsa registrati: **22** (dal 2026-10-30 al 2026-12-01)
+- Capitale: 100,000.00 $ → **100,554.44 $** (**+0.55%**)
+- S&P 500 (SPY) nello stesso periodo, dal primo all'ultimo giorno registrato: -2.12%
 
 ## Operazioni
 
-- Operazioni: **23** · vinte 12 · perse 11 · percentuale vincenti **52%**
-- P&L totale: **+337.29 $**
-- Vincita media: +194.02 $
-- Perdita media: -181.00 $
-- Profit factor: 1.17
+- Operazioni: **26** · vinte 14 · perse 12 · percentuale vincenti **54%**
+- P&L totale: **+564.08 $**
+- Vincita media: +194.14 $
+- Perdita media: -179.48 $
+- Profit factor: 1.26
 
 | Data | Titolo | Qtà | Entrata | Uscita | P&L $ |
 |---|---|---:|---:|---:|---:|
+| 2026-12-01 | UBER | 305 | 65.66 | 66.21 | +167.75 |
+| 2026-12-01 | TSLA | 47 | 419.78 | 416.32 | -162.82 |
+| 2026-12-01 | META | 31 | 641.27 | 648.43 | +221.86 |
 | 2026-11-27 | SHOP | 141 | 142.06 | 141.12 | -132.96 |
 | 2026-11-27 | META | 31 | 630.60 | 635.26 | +144.34 |
 | 2026-11-27 | KO | 206 | 97.19 | 97.57 | +78.12 |
@@ -48,9 +51,9 @@ Esito teorico di ogni breakout (stesse regole di stop/obiettivo), presi o scarta
 
 | Gruppo | Segnali | Obiettivo | Stop | Media |
 |---|---:|---:|---:|---:|
-| Presi (il filtro ha detto sì) | 23 | 11 | 8 | +0.13 R |
-| Scartati dal filtro | 240 | 93 | 109 | -0.07 R |
-| Tutti i breakout | 263 | 104 | 117 | -0.05 R |
+| Presi (il filtro ha detto sì) | 26 | 14 | 8 | +0.23 R |
+| Scartati dal filtro | 254 | 101 | 114 | -0.05 R |
+| Tutti i breakout | 280 | 115 | 122 | -0.02 R |
 
 Se i *presi* fanno meglio degli *scartati*, il filtro funziona. Se no, sta solo riducendo le operazioni.
 
@@ -58,6 +61,7 @@ Se i *presi* fanno meglio degli *scartati*, il filtro funziona. Se no, sta solo 
 
 | Data | Capitale $ | P&L $ | Esecuzioni |
 |---|---:|---:|---:|
+| 2026-12-01 | 100,554.44 | +226.79 | 14 |
 | 2026-11-30 | 100,327.65 | +0.00 | 0 |
 | 2026-11-27 | 100,328.89 | +89.50 | 15 |
 | 2026-11-25 | 100,239.39 | +0.00 | 0 |
