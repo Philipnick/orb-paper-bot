@@ -1,12 +1,12 @@
 # Report del bot ORB (conto demo Alpaca)
 
-_Aggiornato: 2026-12-01 20:50 UTC_
+_Aggiornato: 2026-12-02 20:50 UTC_
 
 ## Conto
 
-- Giorni di borsa registrati: **22** (dal 2026-10-30 al 2026-12-01)
-- Capitale: 100,000.00 $ → **100,554.44 $** (**+0.55%**)
-- S&P 500 (SPY) nello stesso periodo, dal primo all'ultimo giorno registrato: -2.12%
+- Giorni di borsa registrati: **23** (dal 2026-10-30 al 2026-12-02)
+- Capitale: 100,000.00 $ → **100,553.19 $** (**+0.55%**)
+- S&P 500 (SPY) nello stesso periodo, dal primo all'ultimo giorno registrato: -2.08%
 
 ## Operazioni
 
@@ -52,8 +52,8 @@ Esito teorico di ogni breakout (stesse regole di stop/obiettivo), presi o scarta
 | Gruppo | Segnali | Obiettivo | Stop | Media |
 |---|---:|---:|---:|---:|
 | Presi (il filtro ha detto sì) | 26 | 14 | 8 | +0.23 R |
-| Scartati dal filtro | 254 | 101 | 114 | -0.05 R |
-| Tutti i breakout | 280 | 115 | 122 | -0.02 R |
+| Scartati dal filtro | 271 | 107 | 124 | -0.06 R |
+| Tutti i breakout | 297 | 121 | 132 | -0.04 R |
 
 Se i *presi* fanno meglio degli *scartati*, il filtro funziona. Se no, sta solo riducendo le operazioni.
 
@@ -61,6 +61,7 @@ Se i *presi* fanno meglio degli *scartati*, il filtro funziona. Se no, sta solo 
 
 | Data | Capitale $ | P&L $ | Esecuzioni |
 |---|---:|---:|---:|
+| 2026-12-02 | 100,553.19 | +0.00 | 0 |
 | 2026-12-01 | 100,554.44 | +226.79 | 14 |
 | 2026-11-30 | 100,327.65 | +0.00 | 0 |
 | 2026-11-27 | 100,328.89 | +89.50 | 15 |
