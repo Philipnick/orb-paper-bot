@@ -1,23 +1,26 @@
 # Report del bot ORB (conto demo Alpaca)
 
-_Aggiornato: 2026-12-02 20:50 UTC_
+_Aggiornato: 2026-12-03 20:50 UTC_
 
 ## Conto
 
-- Giorni di borsa registrati: **23** (dal 2026-10-30 al 2026-12-02)
-- Capitale: 100,000.00 $ → **100,553.19 $** (**+0.55%**)
-- S&P 500 (SPY) nello stesso periodo, dal primo all'ultimo giorno registrato: -2.08%
+- Giorni di borsa registrati: **24** (dal 2026-10-30 al 2026-12-03)
+- Capitale: 100,000.00 $ → **101,053.47 $** (**+1.05%**)
+- S&P 500 (SPY) nello stesso periodo, dal primo all'ultimo giorno registrato: -2.37%
 
 ## Operazioni
 
-- Operazioni: **26** · vinte 14 · perse 12 · percentuale vincenti **54%**
-- P&L totale: **+564.08 $**
-- Vincita media: +194.14 $
+- Operazioni: **29** · vinte 17 · perse 12 · percentuale vincenti **59%**
+- P&L totale: **+1,064.36 $**
+- Vincita media: +189.30 $
 - Perdita media: -179.48 $
-- Profit factor: 1.26
+- Profit factor: 1.49
 
 | Data | Titolo | Qtà | Entrata | Uscita | P&L $ |
 |---|---|---:|---:|---:|---:|
+| 2026-12-03 | TSLA | 47 | 425.21 | 429.51 | +201.92 |
+| 2026-12-03 | SHOP | 143 | 140.67 | 142.03 | +194.48 |
+| 2026-12-03 | KO | 212 | 94.42 | 94.91 | +103.88 |
 | 2026-12-01 | UBER | 305 | 65.66 | 66.21 | +167.75 |
 | 2026-12-01 | TSLA | 47 | 419.78 | 416.32 | -162.82 |
 | 2026-12-01 | META | 31 | 641.27 | 648.43 | +221.86 |
@@ -51,16 +54,28 @@ Esito teorico di ogni breakout (stesse regole di stop/obiettivo), presi o scarta
 
 | Gruppo | Segnali | Obiettivo | Stop | Media |
 |---|---:|---:|---:|---:|
-| Presi (il filtro ha detto sì) | 26 | 14 | 8 | +0.23 R |
-| Scartati dal filtro | 271 | 107 | 124 | -0.06 R |
-| Tutti i breakout | 297 | 121 | 132 | -0.04 R |
+| Presi (il filtro ha detto sì) | 29 | 17 | 8 | +0.31 R |
+| Scartati dal filtro | 282 | 111 | 130 | -0.07 R |
+| Tutti i breakout | 311 | 128 | 138 | -0.03 R |
 
 Se i *presi* fanno meglio degli *scartati*, il filtro funziona. Se no, sta solo riducendo le operazioni.
+
+## Varianti in teoria
+
+Calcolate solo sui segnali registrati con le colonne nuove (14). Nessuna di queste è stata tradata.
+
+| Gruppo | Segnali | Obiettivo 1R | 1,5R | 2R |
+|---|---:|---:|---:|---:|
+| Long, tutti i breakout | 14 | +0.03 R | -0.08 R | -0.19 R |
+| Long, presi dal filtro | 3 | +1.00 R | +0.32 R | +0.32 R |
+
+Media in multipli di R (rischio = distanza fra ingresso e stop). Con poche decine di segnali le differenze sono quasi sempre rumore.
 
 ## Giorni
 
 | Data | Capitale $ | P&L $ | Esecuzioni |
 |---|---:|---:|---:|
+| 2026-12-03 | 101,053.47 | +500.28 | 17 |
 | 2026-12-02 | 100,553.19 | +0.00 | 0 |
 | 2026-12-01 | 100,554.44 | +226.79 | 14 |
 | 2026-11-30 | 100,327.65 | +0.00 | 0 |
