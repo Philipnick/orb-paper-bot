@@ -14,14 +14,14 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from .alpaca import Alpaca, AlpacaError
-from .strategy import NY, find_signal, parse_bars, plan_trade
+from .strategy import NY, find_signal, levels, market_ok, parse_bars, plan_trade
 from . import report, timemachine
 
 ROOT = Path(__file__).resolve().parent.parent
 JOURNAL = ROOT / "journal"
 SIGNAL_FIELDS = ["date", "time", "symbol", "bar_start", "close", "or_high", "or_low", "stop", "target",
                  "p_target", "p_stop", "p_flat", "edge", "hist_fired", "hist_target", "hist_stop",
-                 "decision", "outcome", "r"]
+                 "decision", "outcome", "r", "side", "spy_ok", "rvol", "r_15", "r_20"]
 
 
 def log(msg):
@@ -116,6 +116,7 @@ def cmd_morning(api, cfg):
         api.close_all_positions()
 
     rows, signals_log, tm_cache = [], [], {}
+    said = set()  # messages logged once
     flat_time = close_dt - timedelta(minutes=cfg["flatten_minutes_before_close"])
     next_check = or_end + bm  # the first bar after the range completes here
     while True:
@@ -131,33 +132,54 @@ def cmd_morning(api, cfg):
 
         acct = api.account()
         equity, last_eq = float(acct["equity"]), float(acct["last_equity"])
-        if equity < last_eq * (1 - cfg["daily_loss_limit_pct"] / 100):
-            log(f"Limite di perdita giornaliera raggiunto ({equity:.2f} vs {last_eq:.2f}). Stop ingressi.")
-            break
         entries = todays_entries(api, open_dt)
         done_syms = {o["symbol"] for o in entries}
         slots = cfg["max_trades_per_day"] - len(entries)
-        if slots <= 0:
-            log("Numero massimo di operazioni per oggi raggiunto.")
-            break
+        # When a limit is hit, no more orders, but the scan goes on until the deadline so that
+        # every breakout is still written to signals.csv (decision "scartato_limite").
+        if equity < last_eq * (1 - cfg["daily_loss_limit_pct"] / 100):
+            if "loss" not in said:
+                log(f"Limite di perdita giornaliera raggiunto ({equity:.2f} vs {last_eq:.2f}). Stop ingressi.")
+                said.add("loss")
+            slots = 0
+        if slots <= 0 and "max" not in said and "loss" not in said:
+            log("Numero massimo di operazioni per oggi raggiunto: da qui registro i segnali solo in teoria.")
+            said.add("max")
 
         syms = [s for s in cfg["universe"] if s not in done_syms]
-        raw = api.bars(syms, f"{cfg['bar_minutes']}Min", open_dt.isoformat())
+        raw = api.bars(sorted(set(cfg["universe"]) | {"SPY"}), f"{cfg['bar_minutes']}Min", open_dt.isoformat())
+        spy = market_ok(parse_bars(raw.get("SPY", [])), day, now, cfg)
+        spy_ok = "" if spy is None else int(spy)
         signals = []
         for s in syms:
             sig = find_signal(parse_bars(raw.get(s, [])), day, now, cfg)
             if sig:
                 signals.append((s, sig))
         signals.sort(key=lambda x: -x[1]["strength_pct"])
-        log(f"Controllo {now:%H:%M}: {len(signals)} breakout su {len(syms)} titoli, slot liberi {slots}")
+        log(f"Controllo {now:%H:%M}: {len(signals)} breakout su {len(syms)} titoli, slot liberi {max(slots, 0)}")
+
+        # Short breakdowns: written down in theory only, never traded.
+        for s in cfg["universe"]:
+            sig = find_signal(parse_bars(raw.get(s, [])), day, now, cfg, side="short")
+            lv = sig and levels(sig["close"], sig["or_mid"], "short", cfg["target_r"])
+            if lv:
+                signals_log.append({"date": day.isoformat(), "time": f"{now:%H:%M}", "symbol": s,
+                                    "bar_start": sig["bar_start"], "close": sig["close"],
+                                    "or_high": round(sig["or_high"], 2), "or_low": round(sig["or_low"], 2),
+                                    "stop": lv[0], "target": lv[1], "decision": "teorico_short",
+                                    "side": "short", "spy_ok": spy_ok})
 
         for s, sig in signals:
-            if slots <= 0:
-                break
-            plan = plan_trade(sig, equity, float(acct["buying_power"]), cfg)
             rec = {"date": day.isoformat(), "time": f"{now:%H:%M}", "symbol": s,
                    "bar_start": sig["bar_start"], "close": sig["close"],
-                   "or_high": round(sig["or_high"], 2), "or_low": round(sig["or_low"], 2)}
+                   "or_high": round(sig["or_high"], 2), "or_low": round(sig["or_low"], 2),
+                   "side": "long", "spy_ok": spy_ok}
+            if slots <= 0:
+                lv = levels(sig["close"], sig["or_mid"], "long", cfg["target_r"])
+                if lv:
+                    signals_log.append({**rec, "stop": lv[0], "target": lv[1], "decision": "scartato_limite"})
+                continue
+            plan = plan_trade(sig, equity, float(acct["buying_power"]), cfg)
             if not plan:
                 log(f"{s}: breakout ma posizione troppo piccola o rischio nullo, salto.")
                 signals_log.append({**rec, "decision": "scartato_dimensione"})
@@ -173,6 +195,9 @@ def cmd_morning(api, cfg):
                     entry_time = datetime.fromisoformat(sig["bar_start"]) + bm
                     tm = timemachine.evaluate(tm_cache[s], day, entry_time, sig["close"], plan["stop"],
                                               plan["target"], cfg, flat_time, seed=day.toordinal())
+                    rec["rvol"] = timemachine.relative_volume(
+                        tm_cache[s], day, datetime.fromisoformat(sig["bar_start"]), sig["volume"],
+                        cfg["bar_minutes"], cfg.get("tm_sessions", 59)) or ""
                 except AlpacaError as e:
                     log(f"{s}: Time Machine non disponibile ({e})")
                 if tm:
@@ -284,10 +309,21 @@ def score_signals(api, open_dt, close_dt, cfg):
         bars = parse_bars(raw.get(r["symbol"], []))
         start = datetime.fromisoformat(r["bar_start"]) + bm
         after = [b for b in bars if b.start >= start and b.start + bm <= flat]
+        side = r.get("side") or "long"
         entry, stop, target = float(r["close"]), float(r["stop"]), float(r["target"])
-        outcome, px = timemachine.first_hit(after, stop, target)
+        risk = (entry - stop) if side == "long" else (stop - entry)
+        sign = 1 if side == "long" else -1
+
+        def r_mult(tgt):
+            _, px = timemachine.first_hit_side(after, stop, tgt, side)
+            return f"{sign * (px - entry) / risk:.2f}" if px is not None and risk > 0 else ""
+
+        outcome, px = timemachine.first_hit_side(after, stop, target, side)
         r["outcome"] = outcome
-        r["r"] = f"{(px - entry) / (entry - stop):.2f}" if px is not None else ""
+        r["r"] = f"{sign * (px - entry) / risk:.2f}" if px is not None and risk > 0 else ""
+        # What a farther target would have done (same stop, same flat time)
+        r["r_15"] = r_mult(entry + sign * 1.5 * risk)
+        r["r_20"] = r_mult(entry + sign * 2.0 * risk)
     with path.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=SIGNAL_FIELDS)
         w.writeheader()

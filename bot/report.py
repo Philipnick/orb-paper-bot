@@ -31,8 +31,13 @@ def round_trips(fills):
     return out
 
 
+def _is_long(s):
+    return (s.get("side") or "long") == "long"
+
+
 def filter_section(signals):
-    scored = [s for s in signals if s.get("outcome") and s.get("r")]
+    scored = [s for s in signals if s.get("outcome") and s.get("r") and _is_long(s)
+              and s.get("decision") != "scartato_limite"]
     if not scored:
         return []
     def line(name, group):
@@ -51,6 +56,41 @@ def filter_section(signals):
             line("Scartati dal filtro", skipped),
             line("Tutti i breakout", scored), "",
             "Se i *presi* fanno meglio degli *scartati*, il filtro funziona. Se no, sta solo riducendo le operazioni.", ""]
+
+
+def _avg(vals):
+    vals = [float(v) for v in vals if v not in ("", None)]
+    return (sum(vals) / len(vals), len(vals)) if vals else (None, 0)
+
+
+def variants_section(signals):
+    """What-if table from signals.csv: farther targets, shorts, market and volume filters (theory only)."""
+    rows = [s for s in signals if s.get("r") not in ("", None)]
+    newer = [s for s in rows if s.get("r_15") not in ("", None)]  # rows scored with the extra columns
+    if not newer:
+        return []
+    longs = [s for s in newer if _is_long(s) and s.get("decision") != "scartato_limite"]
+    taken = [s for s in longs if s.get("decision") == "entrato"]
+    shorts = [s for s in newer if not _is_long(s)]
+
+    def cell(group, col):
+        m, n = _avg(s.get(col) for s in group)
+        return f"{m:+.2f} R" if n else "–"
+
+    L = ["## Varianti in teoria", "",
+         f"Calcolate solo sui segnali registrati con le colonne nuove ({len(newer)}). Nessuna di queste è stata tradata.", "",
+         "| Gruppo | Segnali | Obiettivo 1R | 1,5R | 2R |", "|---|---:|---:|---:|---:|"]
+    groups = [("Long, tutti i breakout", longs), ("Long, presi dal filtro", taken), ("Short (rottura sotto il minimo)", shorts),
+              ("Long con SPY sopra il suo range", [s for s in longs if str(s.get("spy_ok")) == "1"]),
+              ("Long con SPY sotto il suo range", [s for s in longs if str(s.get("spy_ok")) == "0"]),
+              ("Long con volume relativo ≥ 1,5", [s for s in longs if s.get("rvol") not in ("", None) and float(s["rvol"]) >= 1.5]),
+              ("Long con volume relativo < 1,5", [s for s in longs if s.get("rvol") not in ("", None) and float(s["rvol"]) < 1.5])]
+    for name, g in groups:
+        if g:
+            L.append(f"| {name} | {len(g)} | {cell(g, 'r')} | {cell(g, 'r_15')} | {cell(g, 'r_20')} |")
+    L += ["", "Media in multipli di R (rischio = distanza fra ingresso e stop). Con poche decine di segnali "
+          "le differenze sono quasi sempre rumore.", ""]
+    return L
 
 
 def build(fills, daily, signals=()):
@@ -87,7 +127,7 @@ def build(fills, daily, signals=()):
               "", "| Data | Titolo | Qtà | Entrata | Uscita | P&L $ |", "|---|---|---:|---:|---:|---:|"]
         for t in reversed(trips[-50:]):
             L.append(f"| {t['date']} | {t['symbol']} | {t['qty']:g} | {t['entry']:.2f} | {t['exit']:.2f} | {t['pnl']:+.2f} |")
-    L += [""] + filter_section(list(signals))
+    L += [""] + filter_section(list(signals)) + variants_section(list(signals))
     L += ["## Giorni", "", "| Data | Capitale $ | P&L $ | Esecuzioni |", "|---|---:|---:|---:|"]
     for d in reversed(daily[-60:]):
         L.append(f"| {d['date']} | {float(d['equity']):,.2f} | {float(d['pnl']):+,.2f} | {d['fills']} |")
