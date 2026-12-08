@@ -20,6 +20,10 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Sempre l'ultima versione di main: un job rimasto in coda deve vedere il diario
+          # gia' salvato da un job precedente dello stesso giorno (altrimenti lo rifa' e fallisce al push).
+          ref: main
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
