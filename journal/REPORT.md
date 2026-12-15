@@ -1,12 +1,12 @@
 # Report del bot ORB (conto demo Alpaca)
 
-_Aggiornato: 2026-12-14 20:50 UTC_
+_Aggiornato: 2026-12-15 20:50 UTC_
 
 ## Conto
 
-- Giorni di borsa registrati: **31** (dal 2026-10-30 al 2026-12-14)
+- Giorni di borsa registrati: **32** (dal 2026-10-30 al 2026-12-15)
 - Capitale: 100,000.00 $ → **101,707.48 $** (**+1.71%**)
-- S&P 500 (SPY) nello stesso periodo, dal primo all'ultimo giorno registrato: -7.36%
+- S&P 500 (SPY) nello stesso periodo, dal primo all'ultimo giorno registrato: -8.59%
 
 ## Operazioni
 
@@ -63,24 +63,24 @@ Esito teorico di ogni breakout (stesse regole di stop/obiettivo), presi o scarta
 | Gruppo | Segnali | Obiettivo | Stop | Media |
 |---|---:|---:|---:|---:|
 | Presi (il filtro ha detto sì) | 37 | 20 | 11 | +0.27 R |
-| Scartati dal filtro | 346 | 129 | 170 | -0.12 R |
-| Tutti i breakout | 383 | 149 | 181 | -0.08 R |
+| Scartati dal filtro | 347 | 129 | 170 | -0.12 R |
+| Tutti i breakout | 384 | 149 | 181 | -0.09 R |
 
 Se i *presi* fanno meglio degli *scartati*, il filtro funziona. Se no, sta solo riducendo le operazioni.
 
 ## Varianti in teoria
 
-Calcolate solo sui segnali registrati con le colonne nuove (200). Nessuna di queste è stata tradata.
+Calcolate solo sui segnali registrati con le colonne nuove (203). Nessuna di queste è stata tradata.
 
 | Gruppo | Segnali | Obiettivo 1R | 1,5R | 2R |
 |---|---:|---:|---:|---:|
-| Long, tutti i breakout | 86 | -0.25 R | -0.42 R | -0.43 R |
+| Long, tutti i breakout | 87 | -0.25 R | -0.43 R | -0.44 R |
 | Long, presi dal filtro | 11 | +0.36 R | +0.00 R | -0.05 R |
-| Short (rottura sotto il minimo) | 111 | +0.30 R | +0.33 R | +0.42 R |
+| Short (rottura sotto il minimo) | 113 | +0.32 R | +0.32 R | +0.41 R |
 | Long con SPY sopra il suo range | 39 | -0.49 R | -0.64 R | -0.60 R |
-| Long con SPY sotto il suo range | 33 | -0.07 R | -0.30 R | -0.34 R |
+| Long con SPY sotto il suo range | 34 | -0.10 R | -0.32 R | -0.35 R |
 | Long con volume relativo ≥ 1,5 | 13 | -0.27 R | -0.81 R | -0.81 R |
-| Long con volume relativo < 1,5 | 59 | -0.31 R | -0.41 R | -0.41 R |
+| Long con volume relativo < 1,5 | 60 | -0.32 R | -0.42 R | -0.42 R |
 
 Media in multipli di R (rischio = distanza fra ingresso e stop). Con poche decine di segnali le differenze sono quasi sempre rumore.
 
@@ -88,6 +88,7 @@ Media in multipli di R (rischio = distanza fra ingresso e stop). Con poche decin
 
 | Data | Capitale $ | P&L $ | Esecuzioni |
 |---|---:|---:|---:|
+| 2026-12-15 | 101,707.48 | +0.00 | 0 |
 | 2026-12-14 | 101,707.48 | +0.00 | 0 |
 | 2026-12-11 | 101,709.34 | +305.21 | 8 |
 | 2026-12-10 | 101,404.97 | +463.55 | 4 |
