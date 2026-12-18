@@ -1,23 +1,26 @@
 # Report del bot ORB (conto demo Alpaca)
 
-_Aggiornato: 2026-12-17 20:52 UTC_
+_Aggiornato: 2026-12-18 20:51 UTC_
 
 ## Conto
 
-- Giorni di borsa registrati: **34** (dal 2026-10-30 al 2026-12-17)
-- Capitale: 100,000.00 $ → **101,614.51 $** (**+1.61%**)
-- S&P 500 (SPY) nello stesso periodo, dal primo all'ultimo giorno registrato: -5.22%
+- Giorni di borsa registrati: **35** (dal 2026-10-30 al 2026-12-18)
+- Capitale: 100,000.00 $ → **101,790.06 $** (**+1.79%**)
+- S&P 500 (SPY) nello stesso periodo, dal primo all'ultimo giorno registrato: -3.87%
 
 ## Operazioni
 
-- Operazioni: **40** · vinte 24 · perse 16 · percentuale vincenti **60%**
-- P&L totale: **+1,635.56 $**
-- Vincita media: +214.18 $
-- Perdita media: -219.05 $
-- Profit factor: 1.47
+- Operazioni: **43** · vinte 26 · perse 17 · percentuale vincenti **60%**
+- P&L totale: **+1,813.21 $**
+- Vincita media: +213.42 $
+- Perdita media: -219.75 $
+- Profit factor: 1.49
 
 | Data | Titolo | Qtà | Entrata | Uscita | P&L $ |
 |---|---|---:|---:|---:|---:|
+| 2026-12-18 | QCOM | 304 | 167.17 | 168.01 | +255.36 |
+| 2026-12-18 | META | 70 | 715.83 | 712.53 | -231.00 |
+| 2026-12-18 | KO | 545 | 93.13 | 93.41 | +153.29 |
 | 2026-12-17 | PLTR | 266 | 190.21 | 191.43 | +323.84 |
 | 2026-12-17 | KO | 543 | 92.79 | 93.06 | +147.00 |
 | 2026-12-16 | META | 71 | 677.36 | 669.43 | -562.82 |
@@ -65,25 +68,25 @@ Esito teorico di ogni breakout (stesse regole di stop/obiettivo), presi o scarta
 
 | Gruppo | Segnali | Obiettivo | Stop | Media |
 |---|---:|---:|---:|---:|
-| Presi (il filtro ha detto sì) | 40 | 21 | 12 | +0.26 R |
-| Scartati dal filtro | 380 | 149 | 179 | -0.08 R |
-| Tutti i breakout | 420 | 170 | 191 | -0.05 R |
+| Presi (il filtro ha detto sì) | 43 | 23 | 12 | +0.28 R |
+| Scartati dal filtro | 398 | 163 | 180 | -0.05 R |
+| Tutti i breakout | 441 | 186 | 192 | -0.02 R |
 
 Se i *presi* fanno meglio degli *scartati*, il filtro funziona. Se no, sta solo riducendo le operazioni.
 
 ## Varianti in teoria
 
-Calcolate solo sui segnali registrati con le colonne nuove (262). Nessuna di queste è stata tradata.
+Calcolate solo sui segnali registrati con le colonne nuove (291). Nessuna di queste è stata tradata.
 
 | Gruppo | Segnali | Obiettivo 1R | 1,5R | 2R |
 |---|---:|---:|---:|---:|
-| Long, tutti i breakout | 123 | -0.08 R | -0.15 R | -0.11 R |
-| Long, presi dal filtro | 14 | +0.32 R | +0.07 R | +0.07 R |
-| Short (rottura sotto il minimo) | 136 | +0.18 R | +0.15 R | +0.23 R |
-| Long con SPY sopra il suo range | 65 | -0.08 R | -0.06 R | +0.03 R |
-| Long con SPY sotto il suo range | 44 | -0.12 R | -0.30 R | -0.29 R |
-| Long con volume relativo ≥ 1,5 | 28 | -0.06 R | -0.18 R | -0.08 R |
-| Long con volume relativo < 1,5 | 81 | -0.11 R | -0.15 R | -0.11 R |
+| Long, tutti i breakout | 144 | +0.03 R | +0.02 R | +0.08 R |
+| Long, presi dal filtro | 17 | +0.34 R | +0.20 R | +0.25 R |
+| Short (rottura sotto il minimo) | 143 | +0.17 R | +0.12 R | +0.18 R |
+| Long con SPY sopra il suo range | 83 | +0.07 R | +0.16 R | +0.25 R |
+| Long con SPY sotto il suo range | 47 | -0.05 R | -0.19 R | -0.15 R |
+| Long con volume relativo ≥ 1,5 | 32 | -0.03 R | -0.11 R | -0.03 R |
+| Long con volume relativo < 1,5 | 98 | +0.05 R | +0.08 R | +0.15 R |
 
 Media in multipli di R (rischio = distanza fra ingresso e stop). Con poche decine di segnali le differenze sono quasi sempre rumore.
 
@@ -91,6 +94,7 @@ Media in multipli di R (rischio = distanza fra ingresso e stop). Con poche decin
 
 | Data | Capitale $ | P&L $ | Esecuzioni |
 |---|---:|---:|---:|
+| 2026-12-18 | 101,790.06 | +177.65 | 16 |
 | 2026-12-17 | 101,614.51 | +470.84 | 14 |
 | 2026-12-16 | 101,144.66 | -562.82 | 5 |
 | 2026-12-15 | 101,707.48 | +0.00 | 0 |
